@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пятиног: свитеры по детским рисункам</title>
+<meta name="claude:search" content="Лендинг мастерской детских свитеров «Пятиног» с конструктором: рисунок ребёнка разбирается в схему вязания, ложится на свитер, выбираются фасон, цвет и пряжа, затем 3D-примерка на ребёнке и заявка. Прототип с условными ценами.">
+<meta name="description" content="Загрузите рисунок ребёнка, соберите свитер и посмотрите его на 3D-примерке. Вяжем вручную в Минске.">
+<meta name="theme-color" content="#fbfbf8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/samples/cat.webp">
+</head>
+<body>
+<a class="skip" href="#make">Сразу к конструктору</a>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Пятиног, наверх"><svg class="mark" viewBox="0 0 17 12" aria-hidden="true"></svg><b>Пятиног</b></a>
+  <nav aria-label="Разделы"><a href="#quilt">Рисунки</a><a href="#yarn">Пряжа</a><a href="#pay">Заказ и оплата</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn small" href="#make">Собрать свитер</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Пятиног">
+  <div class="stage">
+    <img class="kid" src="img/samples/cat.webp" alt="Детский рисунок фломастером: рыжий кот с пятью ногами">
+    <h1 class="big"><span>Если у кота</span> <span>пять ног,</span> <span>свяжем пять</span></h1>
+    <canvas class="cloth" aria-hidden="true"></canvas>
+    <div class="lead"><p>Вяжем детские рисунки на свитерах, вручную, петля за петлёй.</p><a class="btn" href="#make">Загрузить рисунок</a></div>
+  </div>
+</section>
+
+<section class="wall">
+  <picture><source media="(max-width:760px)" srcset="img/kid-m.webp"><img src="img/kid.webp" alt="Ребёнок в синем свитере с рыжим котом держит свой рисунок" loading="lazy"></picture>
+  <div><h2>Мы ничего не&nbsp;исправляем</h2><p>Кривые уши, лишние пальцы, улитка ростом с дом. Рисунок переходит на свитер таким, каким его нарисовали.</p></div>
+</section>
+
+<section id="quilt" class="quilt" aria-label="Рисунки и полотно"></section>
+
+<section id="make" class="make">
+  <div class="view">
+    <div class="sweater" data-drop>
+      <canvas id="sweater" tabindex="0" role="img" aria-label="Свитер с вашим рисунком. Рисунок можно двигать мышью, пальцем или стрелками."></canvas>
+      <canvas id="chart" hidden role="img" aria-label="Схема вязания: одна клетка — одна петля"></canvas>
+      <div class="mark10" aria-live="polite"><span class="ten"></span><span class="say"></span></div>
+      <div class="busy" hidden>Считаем петли…</div>
+    </div>
+    <div class="under">
+      <div class="seg" role="group" aria-label="Что показать"><button aria-pressed="true" data-view="sweater">Свитер</button><button aria-pressed="false" data-view="chart">Схема</button></div>
+      <p class="hint">Рисунок можно двигать</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Соберите свитер</h2>
+    <fieldset><legend>Рисунок</legend>
+      <div class="ways">
+        <label class="btn file"><input id="file" type="file" accept="image/*">Загрузить рисунок</label>
+        <button class="btn line" id="draw">Нарисовать здесь</button>
+      </div>
+      <p class="dim">Или попробуйте на готовых:</p>
+      <div class="samples" id="samples"></div>
+      <ul class="notes" id="notes"></ul>
+      <div class="knobs" id="knobs">
+        <label for="size">Ширина рисунка <output id="sizeOut"></output></label><input id="size" type="range" min="28" max="58" step="2">
+        <label for="cols">Цветов не больше <output id="colsOut"></output></label><input id="cols" type="range" min="1" max="6" step="1">
+        <label class="tick"><input type="checkbox" id="fill" checked> Белое внутри рисунка вязать белым</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Фасон</legend><div class="styles" id="styles"></div></fieldset>
+    <fieldset><legend>Цвет <span id="baseName"></span></legend><div class="bases" id="bases"></div></fieldset>
+    <fieldset><legend>Пряжа</legend><div class="yarns" id="yarns"></div></fieldset>
+    <fieldset><legend>Рост ребёнка</legend><div class="sizes" id="sizes"></div></fieldset>
+    <div class="sum"><div><strong id="total"></strong><span id="half"></span></div><button class="btn" id="try">Примерить</button></div>
+  </div>
+</section>
+
+<section id="yarn" class="yarn">
+  <img src="img/yarn.webp" alt="Три клубка синей пряжи: гладкая, мягкая и пушистая" loading="lazy">
+  <div class="three" id="yarnText"></div>
+</section>
+
+<section id="pay" class="pay">
+  <div class="halfway"><canvas id="halfway" role="img" aria-label="Свитер, связанный наполовину"></canvas></div>
+  <div class="terms">
+    <h2>Половина после одобрения, половина при&nbsp;получении</h2>
+    <ol>
+      <li><b>Вы отправляете заявку.</b> Это бесплатно и ни к чему не обязывает.</li>
+      <li><b>Мастерица смотрит рисунок.</b> Если что-то не свяжется, она предложит, как упростить.</li>
+      <li><b>Приходит счёт.</b> После предоплаты 50% свитер встаёт на спицы.</li>
+      <li><b>Вы забираете свитер.</b> И платите остальные 50%.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="hands"><img src="img/hands.webp" alt="Руки вяжут синее полотно с рыжим котом, рядом лежит схема" loading="lazy"></section>
+
+<section id="faq" class="faq">
+  <h2>Что ещё спрашивают</h2>
+  <div>
+    <details open><summary>Какой рисунок подойдёт?</summary><p>Лучше всего фломастер или гуашь: толстые линии, крупные пятна, до шести цветов. Бледный карандаш стоит обвести. Фотографии не вяжем: в них тысячи оттенков, и в петлях остаётся каша.</p></details>
+    <details><summary>Как сфотографировать лист?</summary><p>Положите его у окна и снимите сверху, чтобы лист занял почти весь кадр. Тень от руки и жёлтый свет сайт уберёт сам.</p></details>
+    <details><summary>А если рисунок слишком сложный?</summary><p>Сайт сразу скажет, что именно не получится: слишком тонкие линии, много цветов или мелочей. Часто хватает сделать рисунок крупнее или убрать пару цветов.</p></details>
+    <details><summary>Можно ли персонажа из мультфильма?</summary><p>Ребёнок может нарисовать кого угодно, и мы свяжем его рисунок. Готовые картинки и логотипы не берём.</p></details>
+    <details><summary>Почему цвета на свитере немного другие?</summary><p>Каждый цвет с листа мы заменяем ближайшим клубком. Если контур сливается со свитером, его край вяжется более заметным цветом.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="word" aria-hidden="true">Пятиног</div>
+  <div class="foot"><p>Вяжем вручную в Минске</p><a class="btn" href="#make">Собрать свитер</a><p class="dim">Прототип. Фотографии созданы нейросетью, цены условные.</p></div>
+</footer>
+
+<dialog id="pad" class="pad" aria-label="Нарисовать рисунок"></dialog>
+<dialog id="fit" class="fit" aria-label="Примерка и заявка"></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

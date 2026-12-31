@@ -1,0 +1,23 @@
+{
+  "name": "pyatinog",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5187 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5188",
+    "model-text": "node -e \"const f=require('fs');f.writeFileSync('dist/models/child.json',JSON.stringify({data:f.readFileSync('dist/models/child.glb').toString('base64')}))\""
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.2",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.1",
+    "@fontsource/marck-script": "^6.0.0",
+    "three": "^0.188.0"
+  }
+}
